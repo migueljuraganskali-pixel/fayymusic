@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suhu Music | Player</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; background: #0f172a; font-family: 'Poppins', sans-serif; color: white; display: flex; justify-content: center; padding: 20px; }
+        .app-container { width: 100%; max-width: 400px; text-align: center; }
+        h1 { color: #38bdf8; font-size: 24px; margin-bottom: 20px; }
+        
+        /* Player Card */
+        .player-card { background: #1e293b; padding: 20px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; }
+        .album-art { width: 150px; height: 150px; background: linear-gradient(45deg, #0ea5e9, #38bdf8); margin: 0 auto 15px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+        #trackTitle { font-weight: 600; font-size: 18px; margin: 10px 0 5px; }
+        #trackArtist { font-size: 14px; opacity: 0.6; margin-bottom: 20px; }
+        
+        /* Audio Element */
+        audio { width: 100%; filter: invert(1) hue-rotate(180deg); opacity: 0.8; }
+
+        /* Playlist Section */
+        .playlist { text-align: left; background: #1e293b; border-radius: 15px; padding: 10px; }
+        .track-item { padding: 10px; border-bottom: 1px solid #334155; cursor: pointer; display: flex; align-items: center; transition: 0.3s; }
+        .track-item:last-child { border: none; }
+        .track-item:hover { background: #334155; border-radius: 10px; }
+        .track-info { margin-left: 10px; }
+        .track-info p { margin: 0; font-size: 14px; }
+        .track-info span { font-size: 11px; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>SUHU MUSIC</h1>
+
+    <div class="player-card">
+        <div class="album-art">🎵</div>
+        <p id="trackTitle">Pilih Lagu Bray..</p>
+        <p id="trackArtist">Artis Musik</p>
+        <audio id="mainAudio" controls>
+            <source id="audioSource" src="" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="playlist" id="playlistArea">
+        </div>
+</div>
+
+<script>
+    // 1. DATABASE LAGU (Ini yang lu bilang 0 GB tadi bray)
+    // Tinggal tambah link MP3 dari internet ke sini
+    const myPlaylist = [
+        {
+            title: "Lagu Santai 1",
+            artist: "Suhu Digital",
+            url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        },
+        {
+            title: "Beat Keren 2",
+            artist: "Gellfay Music",
+            url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+        }
+    ];
+
+    const playlistArea = document.getElementById('playlistArea');
+    const mainAudio = document.getElementById('mainAudio');
+    const audioSource = document.getElementById('audioSource');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackArtist = document.getElementById('trackArtist');
+
+    // 2. FUNGSI MUAT PLAYLIST
+    function loadPlaylist() {
+        myPlaylist.forEach((track, index) => {
+            let item = document.createElement('div');
+            item.className = 'track-item';
+            item.innerHTML = `
+                <div style="font-size: 20px;">▶️</div>
+                <div class="track-info">
+                    <p>${track.title}</p>
+                    <span>${track.artist}</span>
+                </div>
+            `;
+            item.onclick = () => playMusic(index);
+            playlistArea.appendChild(item);
+        });
+    }
+
+    // 3. FUNGSI PUTAR LAGU
+    function playMusic(id) {
+        const selectedTrack = myPlaylist[id];
+        audioSource.src = selectedTrack.url;
+        trackTitle.innerText = selectedTrack.title;
+        trackArtist.innerText = selectedTrack.artist;
+        
+        mainAudio.load();
+        mainAudio.play();
+    }
+
+    // Jalankan pas pertama buka
+    loadPlaylist();
+</script>
+
+</body>
+</html>
